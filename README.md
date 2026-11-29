@@ -32,6 +32,37 @@ sh decrypt.sh          # sovrascrive col contenuto nuovo
 Gli aggiornamenti del programma si fanno con `sh scripts/sync-upstream.sh`, poi
 si richiude con `sh encrypt.sh` e si fa commit di `payload/` e `payload.index`.
 
+## Aggiornamenti automatici (mai più il feed del fornitore)
+
+Dalla 1.9.34 il feed del fornitore distribuisce le build ReelFactory, che
+pretendono l'abbonamento attivo. Questo repository non lo usa più: gli
+aggiornamenti arrivano da un feed nostro, sul repo pubblico, e restano sul
+motore `1.9.32` (standalone, nessun account).
+
+Il feed è
+`https://github.com/luke30001/reelstudio2/releases/download/porting-feed/program-feed.txt`
+e sta nella release `porting-feed`, che contiene solo `program-feed.txt`: non
+cancellarla. L'updater lo legge 30 secondi dopo l'avvio e poi ogni 4 ore, e
+propone l'aggiornamento al riavvio successivo.
+
+Per pubblicare una versione:
+
+```sh
+sh scripts/publish-porting-release.sh 1.9.33        # crea la release e aggiorna il feed
+```
+
+Tre cose da sapere:
+
+- **Solo i primi tre numeri contano** (`1.9.33` > `1.9.32`; il suffisso `-x` è
+  ignorato nei confronti), quindi ogni pubblicazione deve alzare il terzo
+  numero. Lo script rifiuta una versione che non supera quella installata.
+- Lo script impacchetta l'albero del motore dell'installazione locale
+  (`versions/1.9.32`), ne cambia la versione e carica il `.tar.gz` (circa
+  230 MB) come asset della release, con lo SHA-256 nel feed. L'ancora Node
+  resta `nodejs.org`.
+- `install.json` di un'installazione nuova deve puntare a quel feed: ci pensa
+  `scripts/install-codex.sh`.
+
 ## Se la chiave gira
 
 Chiunque abbia la chiave legge tutto, comprese le chiavi API in `config/keys.env`.
