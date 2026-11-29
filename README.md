@@ -56,10 +56,11 @@ Tre cose da sapere:
 - **Solo i primi tre numeri contano** (`1.9.33` > `1.9.32`; il suffisso `-x` è
   ignorato nei confronti), quindi ogni pubblicazione deve alzare il terzo
   numero. Lo script rifiuta una versione che non supera quella installata.
-- Lo script impacchetta l'albero del motore dell'installazione locale
-  (`versions/1.9.32`), ne cambia la versione e carica il `.tar.gz` (circa
-  230 MB) come asset della release, con lo SHA-256 nel feed. L'ancora Node
-  resta `nodejs.org`.
+- Lo script impacchetta l'albero del motore **corrente**
+  (`versions/<versione in current>`), così le modifiche viaggiano di release in
+  release: ne cambia la versione e carica il `.tar.gz` (circa 230 MB) come
+  asset, con lo SHA-256 nel feed. L'ancora Node resta `nodejs.org`. Se il
+  motore non è del porting (build ReelFactory) lo script si ferma.
 - `install.json` di un'installazione nuova deve puntare a quel feed: ci pensa
   `scripts/install-codex.sh`.
 
