@@ -32,12 +32,11 @@ sh decrypt.sh          # sovrascrive col contenuto nuovo
 Gli aggiornamenti del programma si fanno con `sh scripts/sync-upstream.sh`, poi
 si richiude con `sh encrypt.sh` e si fa commit di `payload/` e `payload.index`.
 
-## Aggiornamenti automatici (mai più il feed del fornitore)
+## Aggiornamenti automatici (solo dal feed proprio)
 
-Dalla 1.9.34 il feed del fornitore distribuisce le build ReelFactory, che
-pretendono l'abbonamento attivo. Questo repository non le usa più: ogni istanza
-ha un feed nostro su questo stesso repo pubblico e resta sul motore `1.9.32`
-(standalone, nessun account). I tre feed, con la release che li contiene:
+Ogni istanza ha un feed nostro su questo stesso repo pubblico e resta sul
+motore `1.9.32` (standalone, nessun account). Le due release, con la release che
+li contiene:
 
 | istanza | feed | release |
 |---|---|---|
@@ -81,7 +80,7 @@ Tre cose da sapere:
   (`versions/<versione in current>`), così le modifiche viaggiano di release in
   release: ne cambia la versione e carica il `.tar.gz` (circa 230 MB) come
   asset, con lo SHA-256 nel feed. L'ancora Node resta `nodejs.org`. Se il
-  motore non è del porting (build ReelFactory) lo script si ferma.
+  motore non è del porting lo script si ferma.
 - `install.json` di un'installazione nuova deve puntare a quel feed: ci pensa
   `scripts/install-codex.sh`.
 
