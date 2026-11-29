@@ -43,9 +43,10 @@ ha un feed nostro su questo stesso repo pubblico e resta sul motore `1.9.32`
 |---|---|---|
 | `reelstudio2porting` (Codex) | `porting-feed` | `porting-feed` |
 | `reelstudio2` (Claude) | `reelstudio2-feed` | `reelstudio2-feed` |
-| `reelstudio2portingcheap` (OpenCode) | `cheap-feed` | `cheap-feed` |
 
-Nessuna delle tre release va cancellata: contengono solo `program-feed.txt`.
+La variante `reelstudio2portingcheap` (OpenCode, modelli cheap) è stata
+disinstallata: il suo repo privato resta, ma feed e release sono tolti. Le due
+release attive non vanno cancellate: contengono solo `program-feed.txt`.
 L'updater legge il feed 30 secondi dopo l'avvio e poi ogni 4 ore, e propone
 l'aggiornamento al riavvio successivo.
 
@@ -65,7 +66,7 @@ INSTANCE_HOME="$HOME/Library/Application Support/ReelStudio2 Program" \
 FEED_TAG=reelstudio2-feed TAG_PREFIX=reelstudio2 BUNDLE_PREFIX=reelstudio2 \
 sh scripts/publish-porting-release.sh 1.9.33
 
-# OpenCode / cheap
+# OpenCode / cheap (solo se la variante viene reinstallata)
 INSTANCE_HOME="$HOME/Library/Application Support/ReelStudio2PortingCheap Program" \
 FEED_TAG=cheap-feed TAG_PREFIX=cheap BUNDLE_PREFIX=reelstudio2portingcheap \
 sh scripts/publish-porting-release.sh 1.9.33
