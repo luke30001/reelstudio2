@@ -45,6 +45,11 @@ e sta nella release `porting-feed`, che contiene solo `program-feed.txt`: non
 cancellarla. L'updater lo legge 30 secondi dopo l'avvio e poi ogni 4 ore, e
 propone l'aggiornamento al riavvio successivo.
 
+Il pacchetto viaggia **cifrato** con la chiave condivisa: il repo e le release
+sono pubblici, il codice no. Il motore decifra da solo con `~/.reelstudio2.key`
+subito dopo il download e prima di estrarre; senza chiave l'aggiornamento si
+ferma e non cambia niente.
+
 Per pubblicare una versione:
 
 ```sh
