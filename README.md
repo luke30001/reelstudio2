@@ -35,25 +35,40 @@ si richiude con `sh encrypt.sh` e si fa commit di `payload/` e `payload.index`.
 ## Aggiornamenti automatici (mai più il feed del fornitore)
 
 Dalla 1.9.34 il feed del fornitore distribuisce le build ReelFactory, che
-pretendono l'abbonamento attivo. Questo repository non lo usa più: gli
-aggiornamenti arrivano da un feed nostro, sul repo pubblico, e restano sul
-motore `1.9.32` (standalone, nessun account).
+pretendono l'abbonamento attivo. Questo repository non le usa più: ogni istanza
+ha un feed nostro su questo stesso repo pubblico e resta sul motore `1.9.32`
+(standalone, nessun account). I tre feed, con la release che li contiene:
 
-Il feed è
-`https://github.com/luke30001/reelstudio2/releases/download/porting-feed/program-feed.txt`
-e sta nella release `porting-feed`, che contiene solo `program-feed.txt`: non
-cancellarla. L'updater lo legge 30 secondi dopo l'avvio e poi ogni 4 ore, e
-propone l'aggiornamento al riavvio successivo.
+| istanza | feed | release |
+|---|---|---|
+| `reelstudio2porting` (Codex) | `porting-feed` | `porting-feed` |
+| `reelstudio2` (Claude) | `reelstudio2-feed` | `reelstudio2-feed` |
+| `reelstudio2portingcheap` (OpenCode) | `cheap-feed` | `cheap-feed` |
+
+Nessuna delle tre release va cancellata: contengono solo `program-feed.txt`.
+L'updater legge il feed 30 secondi dopo l'avvio e poi ogni 4 ore, e propone
+l'aggiornamento al riavvio successivo.
 
 Il pacchetto viaggia **cifrato** con la chiave condivisa: il repo e le release
 sono pubblici, il codice no. Il motore decifra da solo con `~/.reelstudio2.key`
 subito dopo il download e prima di estrarre; senza chiave l'aggiornamento si
 ferma e non cambia niente.
 
-Per pubblicare una versione:
+Per pubblicare una versione, dalla cartella dell'istanza:
 
 ```sh
-sh scripts/publish-porting-release.sh 1.9.33        # crea la release e aggiorna il feed
+# Codex / porting (default)
+sh scripts/publish-porting-release.sh 1.9.33
+
+# Claude / reelstudio2
+INSTANCE_HOME="$HOME/Library/Application Support/ReelStudio2 Program" \
+FEED_TAG=reelstudio2-feed TAG_PREFIX=reelstudio2 BUNDLE_PREFIX=reelstudio2 \
+sh scripts/publish-porting-release.sh 1.9.33
+
+# OpenCode / cheap
+INSTANCE_HOME="$HOME/Library/Application Support/ReelStudio2PortingCheap Program" \
+FEED_TAG=cheap-feed TAG_PREFIX=cheap BUNDLE_PREFIX=reelstudio2portingcheap \
+sh scripts/publish-porting-release.sh 1.9.33
 ```
 
 Tre cose da sapere:
