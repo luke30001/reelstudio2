@@ -12,7 +12,7 @@ blob unico apposta: un push porta solo le voci cambiate, non 220 MB ogni volta.
 Serve la chiave, che si riceve fuori da GitHub. Poi:
 
 ```sh
-git clone git@github.com:luke30001/reelstudio2.git
+git clone https://github.com/luke30001/reelstudio2.git
 cd reelstudio2
 cp /percorso/della/chiave ~/.reelstudio2.key    # oppure export REELSTUDIO2_KEY=...
 chmod 600 ~/.reelstudio2.key
@@ -44,7 +44,7 @@ motore `1.9.32` (standalone, nessun account). Le tre release feed attive:
 | `cheapporting` (OpenCode) | `cheapporting-feed` | `cheapporting-feed` |
 
 La variante OpenCode è `cheapporting`, rifatta da zero come fork del porting
-(repo privato `luke30001/reelstudio2portingcheap`, clonato in
+(repo pubblico sigillato `luke30001/reelstudio2portingcheap`, clonato in
 `~/Desktop/CHEAPPORTING`). Le release feed attive non vanno cancellate:
 contengono solo `program-feed.txt`.
 L'updater legge il feed 30 secondi dopo l'avvio e poi ogni 4 ore, e propone
