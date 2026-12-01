@@ -35,18 +35,18 @@ si richiude con `sh encrypt.sh` e si fa commit di `payload/` e `payload.index`.
 ## Aggiornamenti automatici (solo dal feed proprio)
 
 Ogni istanza ha un feed nostro su questo stesso repo pubblico e resta sul
-motore `1.9.32` (standalone, nessun account). Le due release, con la release che
-li contiene:
+motore `1.9.32` (standalone, nessun account). Le tre release feed attive:
 
 | istanza | feed | release |
 |---|---|---|
 | `reelstudio2porting` (Codex) | `porting-feed` | `porting-feed` |
 | `reelstudio2` (Claude) | `reelstudio2-feed` | `reelstudio2-feed` |
+| `cheapporting` (OpenCode) | `cheapporting-feed` | `cheapporting-feed` |
 
-La variante OpenCode adesso è `cheapporting`, rifatta da zero come fork del
-porting (repo privato `luke30001/reelstudio2portingcheap`, clonato in
-`~/Desktop/CHEAPPORTING`; feed `cheapporting-feed` da pubblicare). Le release
-attive non vanno cancellate: contengono solo `program-feed.txt`.
+La variante OpenCode è `cheapporting`, rifatta da zero come fork del porting
+(repo privato `luke30001/reelstudio2portingcheap`, clonato in
+`~/Desktop/CHEAPPORTING`). Le release feed attive non vanno cancellate:
+contengono solo `program-feed.txt`.
 L'updater legge il feed 30 secondi dopo l'avvio e poi ogni 4 ore, e propone
 l'aggiornamento al riavvio successivo.
 
