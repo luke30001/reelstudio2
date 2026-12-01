@@ -6,3 +6,4 @@
 !/.gitignore
 !/payload.index
 !/payload/
+!/bootstrap.sh
